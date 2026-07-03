@@ -104,9 +104,20 @@
       </div>
 
       <div id="expertView" class="view-section" hidden>
+        <div class="expert-section">
+          <h3>Risk Summary</h3>
+          <div id="riskSummaryStrip" class="risk-summary-strip"></div>
+        </div>
+
         <div id="fileInfoSection" class="expert-section" hidden>
           <h3>File Information</h3>
           <div id="fileInfoTable" class="kv-table"></div>
+        </div>
+
+        <div id="signatureSection" class="expert-section" hidden>
+          <h3>Digital Signature</h3>
+          <div id="signatureInfo" class="kv-table"></div>
+          <p class="caveat-note">Presence of an embedded certificate does not mean the signature is valid or trusted — SafeScan only checks whether one exists.</p>
         </div>
 
         <div id="peSection" class="expert-section" hidden>
@@ -114,6 +125,15 @@
           <div id="peInfo" class="kv-table"></div>
           <table id="peSectionsTable" class="rules-table">
             <thead><tr><th>Section</th><th>Raw Size</th><th>Characteristics</th><th>Entropy</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="importsSection" class="expert-section" hidden>
+          <h3>Imported APIs</h3>
+          <p class="caveat-note">Confirmed imports from the file's Import Address Table — more reliable than a text search since a real import can't be a coincidental match.</p>
+          <table id="importsTable" class="rules-table">
+            <thead><tr><th>DLL</th><th>Function</th><th>Suspicious?</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -130,13 +150,16 @@
 
         <div class="expert-section">
           <h3>Indicators of Compromise (IOCs)</h3>
-          <ul id="iocsList" class="ioc-list"></ul>
+          <table id="iocsTable" class="rules-table">
+            <thead><tr><th>Type</th><th>Indicator</th><th>Notes</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
 
         <div class="expert-section">
           <h3>SafeScan Heuristic Detections</h3>
           <table id="rulesTable" class="rules-table">
-            <thead><tr><th>Rule</th><th>Weight</th><th>MITRE</th></tr></thead>
+            <thead><tr><th>Severity</th><th>Rule</th><th>Weight</th><th>MITRE</th><th>Mitigation</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -144,6 +167,13 @@
         <div class="expert-section">
           <h3>MITRE ATT&amp;CK Techniques</h3>
           <canvas id="mitreChart" height="140"></canvas>
+          <div id="mitreDetails" class="mitre-details"></div>
+        </div>
+
+        <div id="capabilitiesSection" class="expert-section" hidden>
+          <h3>Technical Capabilities</h3>
+          <p class="caveat-note">Based strictly on evidence found via static analysis — not a claim about what this file actually did, since it was never executed.</p>
+          <ul id="capabilitiesList"></ul>
         </div>
 
         <div class="expert-section not-connected-box">
@@ -155,8 +185,19 @@
           <h3>Recommendations</h3>
           <p><strong>What this could do:</strong></p>
           <ul id="expertWhatItCouldList"></ul>
-          <p><strong>Recommended actions:</strong></p>
-          <ol id="expertActionsList"></ol>
+
+          <h4>Immediate Actions</h4>
+          <ol id="actionsImmediateList"></ol>
+
+          <div id="actionsProceedBlock" hidden>
+            <h4>If You Need to Proceed</h4>
+            <ol id="actionsProceedList"></ol>
+          </div>
+
+          <div id="actionsProBlock" hidden>
+            <h4>For Security Professionals</h4>
+            <ol id="actionsProList"></ol>
+          </div>
         </div>
 
         <div class="expert-section">
@@ -188,6 +229,7 @@
 <script src="js/export.js"></script>
 <script src="js/views.js"></script>
 <script src="js/actions.js"></script>
+<script src="js/severity.js"></script>
 <script src="js/reportView.js"></script>
 <script src="js/app.js"></script>
 </body>

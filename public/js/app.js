@@ -80,16 +80,6 @@
 
     SafeScanReportView.render(result);
 
-    const tbody = document.querySelector('#rulesTable tbody');
-    tbody.innerHTML = '';
-    result.indicators.forEach(rule => {
-      const tr = document.createElement('tr');
-      const mitreLabel = (rule.mitreIds || []).join(', ') || '—';
-      tr.innerHTML = `<td>${rule.description}</td><td>${rule.weight}</td><td>${mitreLabel}</td>`;
-      tbody.appendChild(tr);
-    });
-
-    SafeScanCharts.renderMitreChart('mitreChart', result.mitre);
     document.getElementById('rawJson').textContent = JSON.stringify(result, null, 2);
 
     renderHistory();

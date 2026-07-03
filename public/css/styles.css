@@ -214,10 +214,55 @@ button:hover { opacity: 0.9; }
 .kv-key { color: var(--muted); min-width: 140px; }
 .kv-value { color: var(--text); word-break: break-all; }
 
-.ioc-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.ioc-list li { display: flex; gap: 10px; font-size: 13px; background: #0d1220; padding: 6px 10px; border-radius: 6px; }
-.ioc-kind { color: var(--muted); min-width: 160px; }
-.ioc-value { color: var(--text); word-break: break-all; }
+.caveat-note { color: var(--muted); font-size: 12px; margin: 4px 0 10px; line-height: 1.5; }
+
+.risk-summary-strip { display: flex; gap: 10px; }
+.risk-chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0d1220;
+  border: 1px solid var(--panel-border);
+}
+.risk-chip-count { font-size: 22px; font-weight: 800; }
+.risk-chip-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.risk-chip-high .risk-chip-count { color: var(--malicious); }
+.risk-chip-medium .risk-chip-count { color: var(--suspicious); }
+.risk-chip-low .risk-chip-count { color: var(--low); }
+
+.severity-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.severity-high { background: rgba(231, 76, 60, 0.2); color: var(--malicious); }
+.severity-medium { background: rgba(230, 126, 34, 0.2); color: var(--suspicious); }
+.severity-low { background: rgba(241, 196, 15, 0.2); color: var(--low); }
+
+.row-suspicious td:nth-child(2) { color: var(--malicious); font-weight: 600; }
+
+.mitre-details { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.mitre-card {
+  background: #0d1220;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mitre-card-header { font-size: 13px; margin-bottom: 4px; }
+.mitre-tactic { color: var(--muted); }
+.mitre-card p { margin: 4px 0; color: #c3cbe0; }
+.mitre-card a { color: var(--accent); font-size: 12px; }
+
+.capability-source { color: var(--muted); font-size: 11px; }
 
 .not-connected-box {
   background: rgba(147, 160, 189, 0.08);

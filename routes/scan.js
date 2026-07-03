@@ -59,6 +59,7 @@ function buildResult(type, subject, indicators, forensics) {
   const scored = riskScorer.score(indicators);
   const iocs = buildIocs(type, subject, forensics);
   const recs = recommendations.build(type, scored.level, forensics);
+  const capabilities = recommendations.buildCapabilities(forensics);
 
   return {
     id: nanoid(10),
@@ -69,6 +70,7 @@ function buildResult(type, subject, indicators, forensics) {
     forensics: forensics || null,
     iocs,
     recommendations: recs,
+    capabilities,
     notConnected: NOT_CONNECTED
   };
 }
@@ -100,6 +102,19 @@ router.post('/file', upload.single('file'), (req, res) => {
     size: req.file.size
   });
   const forensics = buildFileForensics(req.file.buffer);
+
+  // Unsigned is common for legitimate freeware too, so this is a modest signal,
+  // not a strong one — kept separate from analyzeFile's pure extension/magic-byte rules
+  // since it depends on the PE parse that only happens here.
+  if (forensics.pe && !forensics.pe.hasEmbeddedSignature) {
+    indicators.push({
+      id: 'file-unsigned-executable',
+      description: 'Executable has no embedded digital signature (Authenticode certificate)',
+      weight: 10,
+      mitreIds: []
+    });
+  }
+
   res.json(finalizeResult(req, buildResult('file', req.file.originalname, indicators, forensics)));
 });
 

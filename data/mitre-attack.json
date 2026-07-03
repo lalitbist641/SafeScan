@@ -1,14 +1,98 @@
 {
-  "T1566.001": { "name": "Phishing: Spearphishing Attachment", "tactic": "Initial Access", "url": "https://attack.mitre.org/techniques/T1566/001/" },
-  "T1566.002": { "name": "Phishing: Spearphishing Link", "tactic": "Initial Access", "url": "https://attack.mitre.org/techniques/T1566/002/" },
-  "T1204.001": { "name": "User Execution: Malicious Link", "tactic": "Execution", "url": "https://attack.mitre.org/techniques/T1204/001/" },
-  "T1204.002": { "name": "User Execution: Malicious File", "tactic": "Execution", "url": "https://attack.mitre.org/techniques/T1204/002/" },
-  "T1036": { "name": "Masquerading", "tactic": "Defense Evasion", "url": "https://attack.mitre.org/techniques/T1036/" },
-  "T1036.005": { "name": "Masquerading: Match Legitimate Name or Location", "tactic": "Defense Evasion", "url": "https://attack.mitre.org/techniques/T1036/005/" },
-  "T1027": { "name": "Obfuscated Files or Information", "tactic": "Defense Evasion", "url": "https://attack.mitre.org/techniques/T1027/" },
-  "T1583.001": { "name": "Acquire Infrastructure: Domains", "tactic": "Resource Development", "url": "https://attack.mitre.org/techniques/T1583/001/" },
-  "T1656": { "name": "Impersonation", "tactic": "Defense Evasion", "url": "https://attack.mitre.org/techniques/T1656/" },
-  "T1059.005": { "name": "Command and Scripting Interpreter: Visual Basic", "tactic": "Execution", "url": "https://attack.mitre.org/techniques/T1059/005/" },
-  "T1189": { "name": "Drive-by Compromise", "tactic": "Initial Access", "url": "https://attack.mitre.org/techniques/T1189/" },
-  "T1071.001": { "name": "Application Layer Protocol: Web Protocols", "tactic": "Command and Control", "url": "https://attack.mitre.org/techniques/T1071/001/" }
+  "T1566.001": {
+    "name": "Phishing: Spearphishing Attachment",
+    "tactic": "Initial Access",
+    "url": "https://attack.mitre.org/techniques/T1566/001/",
+    "description": "Adversaries send emails with malicious attachments to gain access to victim systems, relying on the recipient opening the file to trigger execution.",
+    "detection": "Email gateway/attachment scanning, monitoring for process execution immediately following an attachment being opened, sandboxing suspicious attachments before delivery.",
+    "mitigation": "Restrict scripting language execution, disable Office macros from the internet by default, sandbox/detonate attachments, and train users to be wary of unexpected attachments."
+  },
+  "T1566.002": {
+    "name": "Phishing: Spearphishing Link",
+    "tactic": "Initial Access",
+    "url": "https://attack.mitre.org/techniques/T1566/002/",
+    "description": "Adversaries send emails containing links to malicious sites, often to harvest credentials via a fake login page or to deliver malware through a drive-by download.",
+    "detection": "URL/domain reputation filtering, monitoring for unusual outbound connections shortly after an email is opened, DNS and proxy log analysis for known-bad domains.",
+    "mitigation": "Deploy DNS/URL filtering, use browser isolation, enforce email authentication (SPF/DKIM/DMARC), and train users to verify links before clicking."
+  },
+  "T1204.001": {
+    "name": "User Execution: Malicious Link",
+    "tactic": "Execution",
+    "url": "https://attack.mitre.org/techniques/T1204/001/",
+    "description": "An adversary relies on a user clicking a malicious link to trigger code execution or credential harvesting, most often as part of a phishing campaign.",
+    "detection": "Monitor for browser or child-process execution following a suspicious link click; correlate with DNS/proxy logs for known-bad domains.",
+    "mitigation": "User security awareness training, URL filtering, and browser isolation technologies that detonate links before rendering them."
+  },
+  "T1204.002": {
+    "name": "User Execution: Malicious File",
+    "tactic": "Execution",
+    "url": "https://attack.mitre.org/techniques/T1204/002/",
+    "description": "An adversary relies on a user opening a malicious file to gain code execution — a common technique when files are disguised as legitimate documents or invoices.",
+    "detection": "Monitor process execution originating from email clients, downloads, or document readers; watch for anomalous child processes spawned by office applications.",
+    "mitigation": "Disable execution of untrusted file types, use application allowlisting, and sandbox attachments before they reach the user."
+  },
+  "T1036": {
+    "name": "Masquerading",
+    "tactic": "Defense Evasion",
+    "url": "https://attack.mitre.org/techniques/T1036/",
+    "description": "Adversaries manipulate a file's name, icon, extension, or metadata to make it appear legitimate, evading both automated detection and human scrutiny.",
+    "detection": "Compare file hashes/signatures against known-good baselines, flag mismatches between a file's declared type and its actual content, and monitor for processes running from unusual locations.",
+    "mitigation": "Enforce code-signing verification, restrict execution to trusted directories, and use application allowlisting."
+  },
+  "T1036.005": {
+    "name": "Masquerading: Match Legitimate Name or Location",
+    "tactic": "Defense Evasion",
+    "url": "https://attack.mitre.org/techniques/T1036/005/",
+    "description": "Adversaries name a malicious file to match a trusted file (a system binary or common document name) or place it alongside legitimate software, hoping it gets overlooked.",
+    "detection": "Compare file names and hashes against known-good baselines, verify digital signatures, and monitor for unexpected files appearing in trusted system directories.",
+    "mitigation": "Digital signature enforcement, application allowlisting, and file-integrity monitoring of trusted directories."
+  },
+  "T1027": {
+    "name": "Obfuscated Files or Information",
+    "tactic": "Defense Evasion",
+    "url": "https://attack.mitre.org/techniques/T1027/",
+    "description": "Adversaries encode, encrypt, or otherwise obfuscate content to make it harder for security tools and analysts to detect or understand — commonly seen in packed executables and encoded scripts.",
+    "detection": "Entropy analysis (high entropy in a section often indicates packing or encryption), known-packer signature matching, and behavioral analysis in a sandbox.",
+    "mitigation": "Use tooling capable of unpacking common packers, restrict execution of unknown packed binaries, and rely on behavioral rather than purely signature-based detection."
+  },
+  "T1583.001": {
+    "name": "Acquire Infrastructure: Domains",
+    "tactic": "Resource Development",
+    "url": "https://attack.mitre.org/techniques/T1583/001/",
+    "description": "Adversaries register or acquire domain names — sometimes chosen to closely resemble a legitimate brand (typosquatting) — for use in phishing or command-and-control infrastructure.",
+    "detection": "Monitor for newly registered or lookalike domains, domain age/reputation checks, and certificate transparency log monitoring.",
+    "mitigation": "DNS filtering, brand-monitoring services for typosquatted domains, and user education on verifying a URL before entering credentials."
+  },
+  "T1656": {
+    "name": "Impersonation",
+    "tactic": "Defense Evasion",
+    "url": "https://attack.mitre.org/techniques/T1656/",
+    "description": "Adversaries impersonate a trusted person, brand, or organization to build rapport or pressure a victim into revealing credentials, transferring funds, or opening a malicious attachment.",
+    "detection": "Sender/display-name mismatch analysis, SPF/DKIM/DMARC authentication failures, and anomalous communication pattern detection.",
+    "mitigation": "Enforce email authentication (SPF/DKIM/DMARC), train users to verify identity through a separate channel, and require out-of-band verification for sensitive requests."
+  },
+  "T1059.005": {
+    "name": "Command and Scripting Interpreter: Visual Basic",
+    "tactic": "Execution",
+    "url": "https://attack.mitre.org/techniques/T1059/005/",
+    "description": "Adversaries abuse Visual Basic — including VBA macros in Office documents and standalone VBScript — to execute commands or payloads, often as part of a phishing attachment.",
+    "detection": "Monitor for Office applications spawning child processes, macro-execution logging, and script block logging.",
+    "mitigation": "Disable macros from the internet by default, restrict VBScript/WSH execution, and apply application allowlisting for script interpreters."
+  },
+  "T1189": {
+    "name": "Drive-by Compromise",
+    "tactic": "Initial Access",
+    "url": "https://attack.mitre.org/techniques/T1189/",
+    "description": "An adversary gains access to a system through a user simply browsing a website that exploits the browser or a plugin, without further user interaction beyond visiting the page.",
+    "detection": "Web proxy/IDS monitoring for known exploit-kit patterns, browser crash/anomaly monitoring, and detection of unexpected processes spawned from a browser.",
+    "mitigation": "Keep browsers and plugins patched, use browser isolation/sandboxing, and restrict or remove vulnerable/legacy plugins."
+  },
+  "T1071.001": {
+    "name": "Application Layer Protocol: Web Protocols",
+    "tactic": "Command and Control",
+    "url": "https://attack.mitre.org/techniques/T1071/001/",
+    "description": "Adversaries use common web protocols (HTTP/HTTPS) to blend command-and-control traffic in with normal network activity, making it harder to distinguish from legitimate traffic.",
+    "detection": "Network traffic analysis for anomalous beaconing patterns, TLS certificate inspection, and proxy log analysis for unusual user agents or request patterns.",
+    "mitigation": "Network intrusion detection/prevention, TLS inspection where feasible, and egress filtering to expected destinations only."
+  }
 }
