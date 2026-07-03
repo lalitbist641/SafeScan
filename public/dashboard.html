@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeScan — Dashboard</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+      <path d="M6.5 10.3L8.8 12.8L13.7 7.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="15.2" y1="15.2" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>SafeScan — Dashboard</span>
+  </div>
+  <nav class="top-nav">
+    <a href="index.html">Back to Scanner</a>
+  </nav>
+</header>
+
+<main class="dash-layout">
+  <section class="panel dash-counter">
+    <div class="counter-label">Total Scans</div>
+    <div id="liveCounter" class="counter-value">0</div>
+    <div id="connectionStatus" class="conn-status">Connecting…</div>
+  </section>
+
+  <section class="panel dash-card dash-trend">
+    <h2>Scan Trend (last 14 days)</h2>
+    <canvas id="trendChart" height="120"></canvas>
+  </section>
+
+  <section class="panel dash-card dash-breakdown">
+    <h2>Verdict Breakdown</h2>
+    <canvas id="breakdownChart" height="180"></canvas>
+  </section>
+
+  <section class="panel dash-card dash-domains">
+    <h2>Top Malicious/Suspicious Domains</h2>
+    <ol id="domainsList" class="ranked-list"></ol>
+  </section>
+
+  <section class="panel dash-card dash-mitre">
+    <h2>MITRE ATT&amp;CK Heatmap</h2>
+    <canvas id="mitreChart" height="180"></canvas>
+  </section>
+
+  <section class="panel dash-card dash-matrix">
+    <h2>Severity Matrix</h2>
+    <table id="matrixTable" class="matrix-table">
+      <thead><tr><th>Type</th><th>Safe</th><th>Low</th><th>Suspicious</th><th>Malicious</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel dash-card dash-export">
+    <h2>Export</h2>
+    <div class="export-row">
+      <a id="exportPdfBtn" href="/api/dashboard/export/pdf"><button type="button">Download PDF Report</button></a>
+      <a id="exportCsvBtn" href="/api/dashboard/export/csv"><button type="button">Export CSV</button></a>
+    </div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

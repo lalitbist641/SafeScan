@@ -1,0 +1,39 @@
+.dash-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .dash-layout { grid-template-columns: 1fr; }
+}
+
+.dash-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.counter-label { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.counter-value { font-size: 56px; font-weight: 800; color: var(--accent); }
+.conn-status { font-size: 12px; color: var(--muted); }
+.conn-status.connected { color: var(--safe); }
+
+.dash-card h2 { font-size: 15px; color: var(--muted); margin-top: 0; margin-bottom: 12px; }
+
+.dash-trend, .dash-mitre { grid-column: span 2; }
+
+.ranked-list { padding-left: 20px; font-size: 14px; line-height: 1.8; }
+.ranked-list li { display: flex; justify-content: space-between; gap: 8px; }
+
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.matrix-table th, .matrix-table td { text-align: center; padding: 8px; border-bottom: 1px solid var(--panel-border); }
+.matrix-table th:first-child, .matrix-table td:first-child { text-align: left; }
+
+.dash-export .export-row a { flex: 1; text-decoration: none; }
+.dash-export .export-row button { width: 100%; }

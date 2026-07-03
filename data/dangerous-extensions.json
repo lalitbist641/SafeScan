@@ -1,0 +1,6 @@
+{
+  "critical": [".exe", ".scr", ".bat", ".cmd", ".com", ".pif", ".msi", ".msp", ".vbs", ".vbe", ".js", ".jse", ".wsf", ".wsh", ".ps1", ".psm1", ".hta", ".jar", ".cpl", ".dll", ".sys"],
+  "high": [".docm", ".xlsm", ".pptm", ".dotm", ".xltm", ".potm", ".iso", ".img", ".lnk", ".reg", ".apk", ".sh"],
+  "medium": [".zip", ".rar", ".7z", ".gz", ".tar", ".arj", ".ace"],
+  "macroEnabled": [".docm", ".xlsm", ".pptm", ".dotm", ".xltm", ".potm", ".xlsb"]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeScan — Sign In</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+      <path d="M6.5 10.3L8.8 12.8L13.7 7.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="15.2" y1="15.2" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>SafeScan</span>
+  </div>
+</header>
+
+<main class="auth-layout">
+  <section class="panel auth-panel">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="register">Create Account</button>
+    </div>
+
+    <form id="loginForm" class="tab-content active" data-tab-content="login">
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" name="username" autocomplete="username" required>
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+      <button type="submit">Log In</button>
+    </form>
+
+    <form id="registerForm" class="tab-content" data-tab-content="register">
+      <label for="registerUsername">Username</label>
+      <input type="text" id="registerUsername" name="username" autocomplete="username" required>
+      <label for="registerPassword">Password</label>
+      <input type="password" id="registerPassword" name="password" autocomplete="new-password" required>
+      <p class="field-hint">At least 8 characters.</p>
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div id="authError" class="error-box" hidden></div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "safescan",
+  "version": "1.0.0",
+  "description": "SafeScan - local malware/phishing analysis platform with multi-user accounts and dual-mode analyst reports",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.0",
+    "nanoid": "^3.3.7",
+    "pdfkit": "^0.15.0",
+    "session-file-store": "^1.5.0",
+    "socket.io": "^4.7.5"
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeScan — Local Malware &amp; Phishing Analysis</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+      <path d="M6.5 10.3L8.8 12.8L13.7 7.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="15.2" y1="15.2" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>SafeScan</span>
+  </div>
+  <nav class="top-nav">
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+  <div class="view-toggle">
+    <label class="switch">
+      <input type="checkbox" id="expertToggle">
+      <span>Expert View</span>
+    </label>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel scan-panel">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="url">URL / Link</button>
+      <button class="tab-btn" data-tab="file">File / Attachment</button>
+      <button class="tab-btn" data-tab="email">Email Sender</button>
+    </div>
+
+    <form id="urlForm" class="tab-content active" data-tab-content="url">
+      <label for="urlInput">URL to analyze</label>
+      <input type="text" id="urlInput" name="url" placeholder="https://example.com/path" required>
+      <button type="submit">Scan URL</button>
+    </form>
+
+    <form id="fileForm" class="tab-content" data-tab-content="file">
+      <label>File to analyze</label>
+      <div id="dropZone" class="drop-zone">
+        <p>Drag &amp; drop a file here, or click to browse</p>
+        <input type="file" id="fileInput" name="file" hidden>
+        <p id="fileNameLabel" class="file-name"></p>
+      </div>
+      <button type="submit">Scan File</button>
+    </form>
+
+    <form id="emailForm" class="tab-content" data-tab-content="email">
+      <label for="senderEmailInput">Sender email address</label>
+      <input type="text" id="senderEmailInput" name="senderEmail" placeholder="support@example.com" required>
+      <label for="displayNameInput">Display name (optional)</label>
+      <input type="text" id="displayNameInput" name="displayName" placeholder="PayPal Support">
+      <label for="subjectInput">Subject (optional)</label>
+      <input type="text" id="subjectInput" name="subject" placeholder="Your account has been suspended">
+      <label for="bodyInput">Body / message (optional)</label>
+      <textarea id="bodyInput" name="body" rows="3" placeholder="Message content..."></textarea>
+      <button type="submit">Scan Email</button>
+    </form>
+
+    <div id="scanError" class="error-box" hidden></div>
+  </section>
+
+  <section class="panel result-panel">
+    <h2>Result</h2>
+    <div id="resultEmpty" class="empty-state">Run a scan to see results here.</div>
+    <div id="resultContent" hidden>
+      <div class="verdict-row">
+        <span id="verdictBadge" class="badge">—</span>
+        <div class="score-gauge-wrap">
+          <canvas id="scoreGauge" width="140" height="140"></canvas>
+          <div id="scoreNumber" class="score-number">0</div>
+        </div>
+      </div>
+
+      <div id="normalView" class="view-section">
+        <div id="verdictBanner" class="verdict-banner">
+          <div id="verdictEmoji" class="verdict-emoji">🟢</div>
+          <div>
+            <div id="verdictTitle" class="verdict-title">SAFE</div>
+            <div id="verdictSubjectLine" class="verdict-subject"></div>
+          </div>
+        </div>
+
+        <div class="why-block">
+          <h3>Why?</h3>
+          <ul id="whatItCouldList" class="what-it-could-list"></ul>
+          <ul id="whyReasonsList"></ul>
+        </div>
+
+        <div class="action-checklist-block">
+          <h3>What to do now</h3>
+          <ol id="actionChecklist"></ol>
+        </div>
+
+        <div id="actionButtonRow" class="action-btn-row"></div>
+        <div id="deleteGuidancePanel" class="guidance-panel" hidden></div>
+      </div>
+
+      <div id="expertView" class="view-section" hidden>
+        <div id="fileInfoSection" class="expert-section" hidden>
+          <h3>File Information</h3>
+          <div id="fileInfoTable" class="kv-table"></div>
+        </div>
+
+        <div id="peSection" class="expert-section" hidden>
+          <h3>PE Structure</h3>
+          <div id="peInfo" class="kv-table"></div>
+          <table id="peSectionsTable" class="rules-table">
+            <thead><tr><th>Section</th><th>Raw Size</th><th>Characteristics</th><th>Entropy</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="entropySection" class="expert-section" hidden>
+          <h3>Entropy Profile</h3>
+          <canvas id="entropyChart" height="140"></canvas>
+        </div>
+
+        <div id="stringsSection" class="expert-section" hidden>
+          <h3>Extracted Strings — Indicators</h3>
+          <div id="stringCategories"></div>
+        </div>
+
+        <div class="expert-section">
+          <h3>Indicators of Compromise (IOCs)</h3>
+          <ul id="iocsList" class="ioc-list"></ul>
+        </div>
+
+        <div class="expert-section">
+          <h3>SafeScan Heuristic Detections</h3>
+          <table id="rulesTable" class="rules-table">
+            <thead><tr><th>Rule</th><th>Weight</th><th>MITRE</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="expert-section">
+          <h3>MITRE ATT&amp;CK Techniques</h3>
+          <canvas id="mitreChart" height="140"></canvas>
+        </div>
+
+        <div class="expert-section not-connected-box">
+          <h3>Not Connected — External Integrations</h3>
+          <p id="notConnectedText"></p>
+        </div>
+
+        <div class="expert-section">
+          <h3>Recommendations</h3>
+          <p><strong>What this could do:</strong></p>
+          <ul id="expertWhatItCouldList"></ul>
+          <p><strong>Recommended actions:</strong></p>
+          <ol id="expertActionsList"></ol>
+        </div>
+
+        <div class="expert-section">
+          <h3>Raw JSON</h3>
+          <pre id="rawJson" class="raw-json"></pre>
+        </div>
+      </div>
+
+      <div class="export-row">
+        <button id="exportJsonBtn" type="button">Export JSON</button>
+        <button id="exportSummaryBtn" type="button">Copy Shareable Summary</button>
+        <button id="downloadPdfBtn" type="button">Download Full PDF Report</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel history-panel">
+    <div class="history-header">
+      <h2>Scan History</h2>
+      <button id="clearHistoryBtn" type="button" class="link-btn">Clear</button>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/history.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/export.js"></script>
+<script src="js/views.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/reportView.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

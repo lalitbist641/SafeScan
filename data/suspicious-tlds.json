@@ -1,0 +1,4 @@
+{
+  "highRisk": [".zip", ".mov", ".xyz", ".top", ".club", ".work", ".gq", ".tk", ".ml", ".ga", ".cf", ".icu", ".rest", ".fit", ".cam", ".surf", ".buzz", ".loan", ".click", ".link", ".download", ".stream"],
+  "urlShorteners": ["bit.ly", "tinyurl.com", "goo.gl", "t.co", "ow.ly", "is.gd", "buff.ly", "adf.ly", "shorte.st", "cutt.ly", "rebrand.ly", "rb.gy", "s.id", "tiny.cc"]
+}

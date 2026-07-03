@@ -1,0 +1,10 @@
+node_modules/
+
+# Runtime state — auto-created on first run, must never be committed
+data/analytics-log.json
+data/users.json
+data/user-history.json
+data/session-secret.json
+data/sessions/
+
+*.log
