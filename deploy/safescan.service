@@ -1,0 +1,23 @@
+[Unit]
+Description=SafeScan malware/phishing analysis platform
+After=network.target
+
+[Service]
+Type=simple
+User=safescan
+Group=safescan
+WorkingDirectory=/opt/safescan
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Basic sandboxing — the service only needs to read/write its own directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/safescan/data
+
+[Install]
+WantedBy=multi-user.target
